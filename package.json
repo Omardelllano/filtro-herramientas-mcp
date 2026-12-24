@@ -1,0 +1,14 @@
+{
+  "name": "filtro-herramientas-mcp",
+  "version": "1.0.0",
+  "description": "Dale a tu agente de IA solo las herramientas MCP que necesita cada tarea",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "filtro.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "ejemplo": "node ejemplo.js facturacion",
+    "tabla": "node resultados/tabla.js",
+    "test": "node --test"
+  }
+}

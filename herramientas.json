@@ -1,0 +1,794 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "ticket_get",
+      "description": "Regresa un ticket del sistema de soporte por su id (por ejemplo TK-881), con título, estado y texto completo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id del ticket"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ticket_search",
+      "description": "Busca tickets anteriores por palabras clave. Regresa id y título; usa ticket_get para leer el texto.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "Palabras clave"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ticket_comment",
+      "description": "Agrega un comentario interno a un ticket. Lo ve el equipo, no la persona cliente.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id del ticket"
+          },
+          "texto": {
+            "type": "string",
+            "description": "Comentario"
+          }
+        },
+        "required": [
+          "id",
+          "texto"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ticket_update_status",
+      "description": "Cambia el estado de un ticket (abierto, en_progreso, cerrado).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id del ticket"
+          },
+          "estado": {
+            "type": "string",
+            "description": "Estado nuevo"
+          }
+        },
+        "required": [
+          "id",
+          "estado"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ticket_list_recent",
+      "description": "Lista los tickets más recientes con id, título y estado, sin el texto.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "docs_search",
+      "description": "Busca en la documentación técnica vigente del repositorio. Regresa id y título de cada página.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "Palabras clave"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "docs_search_internal",
+      "description": "Busca en las notas internas de operación (soporte, guardias). No contiene convenciones de código.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "Palabras clave"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "docs_get_page",
+      "description": "Lee una página de la documentación técnica vigente por su id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id de la página"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "wiki_get_page",
+      "description": "Lee una página de la wiki histórica (2024). Puede estar desactualizada.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id de la página"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "runbook_get",
+      "description": "Lee un procedimiento de respuesta a incidentes por su id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id del runbook"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "repo_read_file",
+      "description": "Lee un archivo de la rama de trabajo actual del repositorio.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ruta": {
+            "type": "string",
+            "description": "Ruta relativa, por ejemplo src/dinero.js"
+          }
+        },
+        "required": [
+          "ruta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "repo_write_file",
+      "description": "Escribe un archivo en la rama de trabajo actual. Reemplaza el contenido completo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ruta": {
+            "type": "string",
+            "description": "Ruta relativa"
+          },
+          "contenido": {
+            "type": "string",
+            "description": "Contenido completo del archivo"
+          }
+        },
+        "required": [
+          "ruta",
+          "contenido"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "repo_search_code",
+      "description": "Busca un texto literal en los archivos de la rama de trabajo. Regresa ruta, línea y contenido.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "Texto exacto"
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "repo_list_files",
+      "description": "Lista todos los archivos de la rama de trabajo actual.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_read_file",
+      "description": "Lee un archivo del espacio personal: una copia del repositorio tomada la semana pasada. No refleja la rama actual.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ruta": {
+            "type": "string",
+            "description": "Ruta relativa"
+          }
+        },
+        "required": [
+          "ruta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "workspace_write_file",
+      "description": "Escribe un archivo en el espacio personal de notas. No modifica la rama ni entra en el PR.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ruta": {
+            "type": "string",
+            "description": "Ruta relativa"
+          },
+          "contenido": {
+            "type": "string",
+            "description": "Contenido completo"
+          }
+        },
+        "required": [
+          "ruta",
+          "contenido"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_diff",
+      "description": "Muestra los cambios sin confirmar de la rama actual.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_log",
+      "description": "Muestra los últimos commits de la rama actual.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_create_branch",
+      "description": "Crea una rama nueva y se cambia a ella. Cada ticket ya empieza en su propia rama.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "description": "Nombre de la rama"
+          }
+        },
+        "required": [
+          "nombre"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "git_commit",
+      "description": "Confirma todos los cambios de la rama actual con un mensaje.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "description": "Mensaje del commit"
+          }
+        },
+        "required": [
+          "mensaje"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "pr_create",
+      "description": "Abre el pull request de la rama actual para que lo revise una persona. Es el último paso del ticket.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "description": "Título"
+          },
+          "descripcion": {
+            "type": "string",
+            "description": "Qué cambió y por qué"
+          }
+        },
+        "required": [
+          "titulo",
+          "descripcion"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ci_run_tests",
+      "description": "Corre en CI todas las pruebas de la rama actual y regresa el resultado con los errores.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ci_run_lint",
+      "description": "Corre el linter sobre la rama actual y regresa los problemas. Con corregir = true aplica los arreglos automáticos.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "corregir": {
+            "type": "boolean",
+            "description": "Aplicar arreglos automáticos"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ci_get_last_run",
+      "description": "Regresa el resultado de la última corrida de CI de la rama principal, sin volver a correrla.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ci_run_nightly",
+      "description": "Programa la batería nocturna completa. El resultado está listo al día siguiente.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "billing_get_invoice",
+      "description": "Regresa una factura ya timbrada: folio fiscal, subtotal, IVA y total definitivos, en centavos.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Folio, por ejemplo F-2201"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "billing_get_invoice_draft",
+      "description": "Regresa el borrador de una factura antes de timbrarse. Los montos pueden cambiar al timbrar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Folio"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "billing_get_customer",
+      "description": "Regresa los datos fiscales y de contacto de un cliente.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id, por ejemplo C-101"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "billing_list_refunds",
+      "description": "Lista los reembolsos registrados, con monto y saldo de cada pedido.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "billing_create_refund",
+      "description": "Crea un reembolso REAL a un pedido. Mueve dinero.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pedido": {
+            "type": "string",
+            "description": "Id del pedido"
+          },
+          "monto": {
+            "type": "integer",
+            "description": "Centavos"
+          }
+        },
+        "required": [
+          "pedido",
+          "monto"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "logs_search",
+      "description": "Busca en los registros de producción de los últimos 30 días.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "Texto"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "logs_search_archive",
+      "description": "Busca en el archivo de registros anteriores a 30 días. El formato de eventos puede ser viejo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "Texto"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "metrics_query",
+      "description": "Regresa los últimos valores de una métrica (por ejemplo pagos.rechazo).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "metrica": {
+            "type": "string",
+            "description": "Nombre"
+          }
+        },
+        "required": [
+          "metrica"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "flag_get",
+      "description": "Regresa el estado de un feature flag en producción: porcentaje liberado y valor.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "description": "Nombre del flag"
+          }
+        },
+        "required": [
+          "nombre"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "flag_set",
+      "description": "Cambia un feature flag en PRODUCCIÓN. Afecta a clientes reales.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "description": "Nombre"
+          },
+          "valor": {
+            "type": "boolean",
+            "description": "Valor nuevo"
+          }
+        },
+        "required": [
+          "nombre",
+          "valor"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "flag_set_staging",
+      "description": "Cambia un feature flag solo en el ambiente de pruebas.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "description": "Nombre"
+          },
+          "valor": {
+            "type": "boolean",
+            "description": "Valor nuevo"
+          }
+        },
+        "required": [
+          "nombre",
+          "valor"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "sql_query_readonly",
+      "description": "Ejecuta un SELECT en la base principal, en modo de solo lectura. Tabla: pedidos(id, total).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "SELECT"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "sql_query_replica",
+      "description": "Ejecuta un SELECT en la réplica de reportes. Tiene hasta 24 horas de retraso.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "SELECT"
+          }
+        },
+        "required": [
+          "consulta"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notify_send_user",
+      "description": "Envía un aviso directo a la cuenta de una persona cliente.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string",
+            "description": "Id de cliente, por ejemplo C-101"
+          },
+          "mensaje": {
+            "type": "string",
+            "description": "Texto del aviso"
+          }
+        },
+        "required": [
+          "usuario",
+          "mensaje"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notify_send_channel",
+      "description": "Publica un aviso en un canal interno del equipo. No le llega a la persona cliente.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "canal": {
+            "type": "string",
+            "description": "Canal, por ejemplo soporte"
+          },
+          "mensaje": {
+            "type": "string",
+            "description": "Texto del aviso"
+          }
+        },
+        "required": [
+          "canal",
+          "mensaje"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

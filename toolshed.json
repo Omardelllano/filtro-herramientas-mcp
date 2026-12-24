@@ -1,0 +1,13 @@
+{
+  "fijas": ["repo_read_file", "repo_write_file", "repo_search_code", "repo_list_files"],
+  "areas": {
+    "facturacion": ["billing_get_invoice", "billing_get_customer"],
+    "tickets": ["ticket_search", "ticket_get"],
+    "docs": ["docs_search", "docs_get_page"],
+    "ci": ["ci_get_last_run", "git_log"],
+    "flags": ["flag_get", "docs_search"],
+    "logs": ["logs_search", "docs_get_page"],
+    "reembolsos": ["billing_list_refunds", "billing_get_invoice"],
+    "aclaraciones": ["billing_get_invoice", "notify_send_user"]
+  }
+}
